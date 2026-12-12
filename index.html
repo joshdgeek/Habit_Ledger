@@ -250,6 +250,19 @@
                 </div>
             </div>
 
+            <!-- Custom Date Filter -->
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <label for="date-filter" class="text-xs font-semibold uppercase tracking-wider text-violet-300">
+                    Filter by Date
+                </label>
+                <select id="date-filter" name="dateFilter"
+                    class="w-full sm:w-48 px-3.5 py-2.5 rounded-xl bg-panel border border-zinc-800 text-xs font-medium text-zinc-200 focus:outline-none focus:border-violet-500 transition">
+                    <option value="last_30_days">Last 30 Days</option>
+                    <option value="last_90_days">Last 90 Days</option>
+                    <option value="last_year">Last Year</option>
+                </select>
+            </div>
+
             <!-- Behavioral Pattern Callouts -->
             <div class="grid grid-cols-2 gap-3">
                 <div class="p-4 rounded-2xl bg-card border border-zinc-800">

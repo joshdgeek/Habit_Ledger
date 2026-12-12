@@ -5,11 +5,41 @@ let selectedIntent = 'Need';
 // get debit from local storage
 function getDebits() {
     try {
+        // get them by duration
+        let days = getSelectedDays();
+        const cutoff = new Date();
+        cutoff.setDate(cutoff.getDate() - days);
+        let lastDate = cutoff.getDate() - days;
+        console.log({ lastDate, cutoff });
         return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     } catch {
         return [];
     }
 }
+
+// 2. Map your dropdown values to days (defaulting to 30)
+function getSelectedDays() {
+    const filterValue = document.getElementById('date-filter')?.value;
+    const dayMap = {
+        last_30_days: 30,
+        last_90_days: 90,
+        last_year: 365
+    };
+    return dayMap[filterValue] || 30;
+}
+
+// 3. Return ONLY transactions within the selected time range
+function getFilteredDebits() {
+    const days = getSelectedDays();
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - days);
+
+    return getDebits().filter(debit => new Date(debit.timestamp) >= cutoff);
+}
+
+document.getElementById('date-filter')?.addEventListener('change', () => {
+    renderInsights();
+});
 
 //save debit to local storage
 function saveDebits(list) {
@@ -82,7 +112,7 @@ function saveDebit() {
 
 // Render Habit Analytics
 function renderInsights() {
-    const debits = getDebits();
+    const debits = getFilteredDebits();
     const listEl = document.getElementById('history-list');
 
     if (debits.length === 0) {
@@ -159,6 +189,8 @@ function deleteDebit(id) {
     saveDebits(updated);
     renderInsights();
 }
+
+
 
 // Backup & Restore
 function exportJSON() {
