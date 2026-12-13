@@ -35,6 +35,8 @@
             margin: 0;
         }
     </style>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="shortcut icon" href="./assets/icon.jpeg" type="image/x-icon">
 </head>
 
 <body class="bg-obsidian text-zinc-100 min-h-screen font-sans antialiased selection:bg-violet-600 selection:text-white">
@@ -276,23 +278,43 @@
             </div>
 
             <!-- Recent Debits List -->
-            <div>
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Recent Debits</h2>
-                    <div class="flex gap-2">
-                        <button onclick="exportJSON()" class="text-xs text-violet-400 hover:text-violet-300">Export
-                            JSON</button>
-                        <span class="text-zinc-700">|</span>
-                        <label class="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer">
+            <!-- ==================== RECENT DEBITS & DATA ACTIONS ==================== -->
+            <section aria-label="Recent Debits" class="space-y-3">
+                <!-- Header Row: Title & Safe Backup Actions -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-violet-300">
+                        Recent Debits
+                    </h2>
+
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="exportJSON()"
+                            class="px-3 py-1.5 rounded-lg bg-card border border-violet-700/40 text-xs font-medium text-violet-300 hover:bg-violet-950/70 transition">
+                            Export JSON
+                        </button>
+
+                        <label
+                            class="px-3 py-1.5 rounded-lg bg-card border border-zinc-800 text-xs font-medium text-zinc-300 hover:border-violet-600/50 hover:text-white cursor-pointer transition">
                             Import
                             <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
                         </label>
                     </div>
                 </div>
-                <div id="history-list" class="space-y-2.5">
-                    <p class="text-xs text-zinc-500 text-center py-6">No debits logged yet.</p>
+
+                <!-- Secondary Destructive Row -->
+                <div class="flex justify-end">
+                    <button type="button" onclick="clearHistory()"
+                        class="px-2.5 py-1 rounded-lg text-xs font-medium text-rose-400 hover:text-rose-300 hover:bg-rose-950/40 border border-transparent hover:border-rose-800/40 transition">
+                        Clear History
+                    </button>
                 </div>
-            </div>
+
+                <!-- Transaction Feed Container -->
+                <div id="history-list" class="p-4 rounded-2xl bg-panel border border-zinc-800/90 space-y-2.5">
+                    <p class="text-xs text-zinc-500 text-center py-6">
+                        No debits logged yet.
+                    </p>
+                </div>
+            </section>
 
             <!-- Reserved Future Promo / Affiliate Slot (Hidden until traction) -->
             <div id="promo-slot"

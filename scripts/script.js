@@ -190,6 +190,15 @@ function deleteDebit(id) {
     renderInsights();
 }
 
+//clear transaction history
+function clearHistory() {
+    if (confirm('Are you sure you want to clear all transaction history? This action cannot be undone.')) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderInsights();
+        //change habit count to 0
+        document.getElementById('entry-count').textContent = '0';
+    }
+}
 
 
 // Backup & Restore
