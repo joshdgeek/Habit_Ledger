@@ -93,8 +93,9 @@
             </blockquote>
         </section>
 
+
         <!-- Primary Call to Action -->
-        <footer class="space-y-3">
+        <footer class="space-y-3 py-6">
             <button onclick="enterApp()"
                 class="w-full py-4 px-6 rounded-xl bg-violet-600 hover:bg-violet-500 active:scale-[0.99] transition font-semibold text-white shadow-lg shadow-violet-900/40 flex items-center justify-center gap-2">
                 <span>Open My Spending Audit</span>
@@ -106,7 +107,100 @@
                 Zero accounts. Zero cloud tracking. Data stays on this device.
             </p>
         </footer>
+
+        <!-- ==================== FAQ SECTION ==================== -->
+        <div id="faq-section" class="space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-violet-300">
+                    Frequently Asked Questions
+                </h2>
+                <span class="text-xs text-zinc-500">Install &amp; Backup</span>
+            </div>
+
+            <div class="space-y-2.5">
+                <!-- iOS Installation -->
+                <details
+                    class="group rounded-2xl bg-panel border border-zinc-800/90 open:border-violet-700/50 transition">
+                    <summary
+                        class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer list-none text-sm font-medium text-zinc-100 select-none">
+                        <span>How do I install the app on iOS (iPhone / iPad)?</span>
+                        <span
+                            class="text-violet-400 text-xs font-semibold group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <div
+                        class="px-4 pb-4 pt-1 border-t border-zinc-800/70 space-y-2 text-xs text-zinc-400 leading-relaxed">
+                        <p class="text-zinc-300 font-medium">Use Safari for best home-screen icon support:</p>
+                        <ol class="list-decimal list-inside space-y-1.5">
+                            <li>Open the app URL in <strong class="text-zinc-200">Safari</strong>.</li>
+                            <li>Tap the <strong class="text-zinc-200">Share</strong> button (the square with an upward
+                                arrow).</li>
+                            <li>Scroll down and tap <strong class="text-zinc-200">Add to Home Screen</strong>.</li>
+                            <li>Confirm the name and tap <strong class="text-zinc-200">Add</strong>.</li>
+                        </ol>
+                    </div>
+                </details>
+
+                <!-- Android Installation -->
+                <details
+                    class="group rounded-2xl bg-panel border border-zinc-800/90 open:border-violet-700/50 transition">
+                    <summary
+                        class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer list-none text-sm font-medium text-zinc-100 select-none">
+                        <span>How do I install the app on Android?</span>
+                        <span
+                            class="text-violet-400 text-xs font-semibold group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <div
+                        class="px-4 pb-4 pt-1 border-t border-zinc-800/70 space-y-2 text-xs text-zinc-400 leading-relaxed">
+                        <p class="text-zinc-300 font-medium">Use Chrome or a Chromium browser over HTTPS:</p>
+                        <ol class="list-decimal list-inside space-y-1.5">
+                            <li>Open the app URL in <strong class="text-zinc-200">Chrome</strong>.</li>
+                            <li>Tap the <strong class="text-zinc-200">Install</strong> prompt if it appears, or tap the
+                                <strong class="text-zinc-200">three-dot menu (⋮)</strong>.
+                            </li>
+                            <li>Select <strong class="text-zinc-200">Install app</strong> (or <strong
+                                    class="text-zinc-200">Add to Home screen</strong>).</li>
+                            <li>Tap <strong class="text-zinc-200">Install</strong> to add the standalone icon to your
+                                device.</li>
+                        </ol>
+                    </div>
+                </details>
+
+                <!-- Transfer Data via Export & Import -->
+                <details
+                    class="group rounded-2xl bg-panel border border-zinc-800/90 open:border-violet-700/50 transition">
+                    <summary
+                        class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer list-none text-sm font-medium text-zinc-100 select-none">
+                        <span>How do I transfer my data to another device using Export &amp; Import?</span>
+                        <span
+                            class="text-violet-400 text-xs font-semibold group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <div
+                        class="px-4 pb-4 pt-1 border-t border-zinc-800/70 space-y-3 text-xs text-zinc-400 leading-relaxed">
+                        <p>
+                            Because data stays stored locally on each device rather than a remote server, move your
+                            history with a JSON backup file:
+                        </p>
+                        <div class="space-y-1.5">
+                            <p class="text-zinc-300 font-medium">1. Export from the current device</p>
+                            <p>Tap <strong class="text-violet-300">Export JSON</strong> in the Recent Debits section to
+                                download your backup file, then send it to your other device (via cloud drive,
+                                messaging, or cable).</p>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-zinc-300 font-medium">2. Import on the new device</p>
+                            <p>Open the app on the second device, tap <strong class="text-zinc-200">Import</strong>, and
+                                select the saved <code
+                                    class="px-1.5 py-0.5 rounded bg-card text-violet-300 border border-zinc-800">.json</code>
+                                file to restore your entries.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
     </main>
+
+
+
 
     <!-- ==================== 2. MAIN APP VIEW ==================== -->
     <div id="app-view" class="hidden min-h-screen max-w-md mx-auto px-5 py-6 pb-24">
@@ -218,6 +312,9 @@
             </div>
         </section>
 
+
+
+
         <!-- ===== TAB B: HABIT INSIGHTS & HISTORY ===== -->
         <section id="panel-insights" class="hidden space-y-6">
             <!-- Total & Impulse Ratio Summary -->
@@ -278,6 +375,9 @@
                     <p id="top-frequency" class="text-sm font-semibold text-violet-300 mt-1">—</p>
                 </div>
             </div>
+
+            <!-- div for ad placement-->
+
 
             <!-- Recent Debits List -->
             <!-- ==================== RECENT DEBITS & DATA ACTIONS ==================== -->
