@@ -1,51 +1,86 @@
-const CACHE_NAME = 'habit-ledger-v1';
+
+const CACHE_NAME = 'habit-ledger-v2';
+
 const CORE_ASSETS = [
     './',
     './index.html'
 ];
 
-// 1. Install: pre-cache core shell assets
 self.addEventListener('install', (event) => {
-    console.log('Service Worker installing.');
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(CORE_ASSETS))
     );
+
     self.skipWaiting();
 });
 
-// 2. Activate: remove outdated cache versions
 self.addEventListener('activate', (event) => {
-    console.log('Service Worker activating.');
     event.waitUntil(
-        caches.keys().then((keys) =>
-            Promise.all(
+        caches.keys()
+            .then(keys => Promise.all(
                 keys
-                    .filter((key) => key !== CACHE_NAME)
-                    .map((key) => caches.delete(key))
-            )
-        )
+                    .filter(key => key !== CACHE_NAME)
+                    .map(key => caches.delete(key))
+            ))
+            .then(() => self.clients.claim())
     );
-    self.clients.claim();
 });
 
-// 3. Fetch: serve cached assets first, fall back to network
 self.addEventListener('fetch', (event) => {
-    if (event.request.method !== 'GET') return;
+    const request = event.request;
+
+    if (request.method !== 'GET') return;
+
+    const url = new URL(request.url);
+
+    // Let external requests go directly to the network.
+    if (url.origin !== self.location.origin) return;
+
+    const isNavigation = request.mode === 'navigate';
+
+    const isStaticAsset = [
+        'script',
+        'style',
+        'image',
+        'font'
+    ].includes(request.destination);
+
+    // Don't intercept unrelated requests.
+    if (!isNavigation && !isStaticAsset) return;
 
     event.respondWith(
-        caches.match(event.request).then((cachedResponse) => {
-            return cachedResponse || fetch(event.request).then((networkResponse) => {
-                // Cache same-origin GET responses dynamically
-                if (
-                    networkResponse &&
-                    networkResponse.status === 200 &&
-                    new URL(event.request.url).origin === self.location.origin
-                ) {
-                    const responseClone = networkResponse.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+        (async () => {
+            const cache = await caches.open(CACHE_NAME);
+
+            try {
+                // Always try the network first.
+                const response = await fetch(request);
+
+                if (response.ok && response.type === 'basic') {
+                    event.waitUntil(
+                        cache.put(request, response.clone())
+                    );
                 }
-                return networkResponse;
-            });
-        })
+
+                return response;
+
+            } catch (error) {
+                // Use cached files when offline.
+                const cached = await cache.match(request);
+
+                if (cached) return cached;
+
+                // Last resort for offline page navigation.
+                if (isNavigation) {
+                    return await cache.match('./index.html');
+                }
+
+                return new Response('Offline', {
+                    status: 503,
+                    statusText: 'Offline'
+                });
+            }
+        })()
     );
 });
